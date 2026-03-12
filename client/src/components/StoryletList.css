@@ -1,0 +1,120 @@
+.storylet-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+
+.storylet-empty {
+  text-align: center;
+  color: #e0d8c866;
+  font-style: italic;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+}
+
+.storylet-loading {
+  text-align: center;
+  color: #c9a84c88;
+  font-style: italic;
+  padding: 2rem;
+}
+
+.storylet-card {
+  background: linear-gradient(135deg, #22223a 0%, #1e1e32 100%);
+  border: 1px solid #c9a84c33;
+  border-radius: 6px;
+  padding: 1.5rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.storylet-card:hover {
+  border-color: #c9a84c66;
+  box-shadow: 0 2px 12px rgba(201, 168, 76, 0.08);
+}
+
+.storylet-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  color: #e0d8c8;
+  margin-bottom: 0.5rem;
+}
+
+.storylet-desc {
+  font-size: 0.9rem;
+  color: #e0d8c899;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.storylet-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.branch-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #16213e;
+  border: 1px solid #c9a84c22;
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  color: #e0d8c8cc;
+  font-size: 0.9rem;
+  font-family: 'Lora', Georgia, serif;
+  transition: all 0.25s ease;
+  text-align: left;
+  gap: 0.75rem;
+}
+
+.branch-button:hover {
+  border-color: #c9a84c;
+  color: #e0d8c8;
+  background: #1a2640;
+}
+
+.branch-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branch-title {
+  flex: 1;
+}
+
+.branch-meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.branch-cost {
+  color: #c9a84c;
+}
+
+.branch-challenge {
+  color: #e0d8c888;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .storylet-card {
+    padding: 1rem;
+  }
+
+  .branch-button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .branch-meta {
+    align-self: flex-end;
+  }
+}

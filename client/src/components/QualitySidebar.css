@@ -1,0 +1,149 @@
+.quality-sidebar {
+  background: linear-gradient(180deg, #16213e 0%, #141a30 100%);
+  border-right: 1px solid #c9a84c33;
+  padding: 1.5rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.qs-header {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #c9a84c22;
+}
+
+.qs-display-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  color: #e0d8c8;
+  margin-bottom: 0.25rem;
+}
+
+.qs-origin {
+  font-size: 0.8rem;
+  color: #c9a84c;
+  font-style: italic;
+  text-transform: capitalize;
+}
+
+.qs-section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.8rem;
+  color: #c9a84c88;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+}
+
+.qs-quality-item {
+  margin-bottom: 0.75rem;
+}
+
+.qs-quality-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #e0d8c8cc;
+  margin-bottom: 0.3rem;
+}
+
+.qs-quality-value {
+  color: #c9a84c;
+  font-weight: 600;
+}
+
+.qs-bar-track {
+  height: 6px;
+  background: #1a1a2e;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.qs-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9a84c, #d4af37);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.qs-secondary .qs-quality-item {
+  margin-bottom: 0.5rem;
+}
+
+.qs-secondary .qs-bar-track {
+  height: 4px;
+}
+
+.qs-calls {
+  text-align: center;
+  padding: 0.75rem;
+  background: #c9a84c0a;
+  border: 1px solid #c9a84c22;
+  border-radius: 6px;
+}
+
+.qs-calls-label {
+  font-size: 0.8rem;
+  color: #e0d8c888;
+  margin-bottom: 0.25rem;
+}
+
+.qs-calls-value {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  color: #c9a84c;
+}
+
+.qs-location {
+  text-align: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid #c9a84c22;
+}
+
+.qs-location-label {
+  font-size: 0.75rem;
+  color: #e0d8c866;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.qs-location-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  color: #e0d8c8;
+}
+
+@media (max-width: 1024px) {
+  .quality-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #c9a84c33;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 1rem;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .qs-header {
+    width: 100%;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .qs-section-title {
+    width: 100%;
+  }
+
+  .qs-quality-item {
+    min-width: 120px;
+    flex: 1;
+  }
+
+  .qs-calls, .qs-location {
+    flex: 1;
+    min-width: 120px;
+  }
+}

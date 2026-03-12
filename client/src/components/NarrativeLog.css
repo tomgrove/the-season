@@ -1,0 +1,89 @@
+.narrative-log {
+  background: linear-gradient(180deg, #141a30 0%, #111827 100%);
+  border-left: 1px solid #c9a84c22;
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.narrative-log-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  color: #c9a84c88;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #c9a84c15;
+}
+
+.narrative-log-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.narrative-log-empty {
+  text-align: center;
+  color: #e0d8c844;
+  font-style: italic;
+  font-size: 0.85rem;
+  padding: 2rem 0;
+}
+
+.log-entry {
+  padding: 0.75rem;
+  background: #c9a84c08;
+  border-left: 2px solid #c9a84c22;
+  border-radius: 0 4px 4px 0;
+  transition: border-color 0.2s;
+}
+
+.log-entry:hover {
+  border-left-color: #c9a84c66;
+}
+
+.log-entry-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.85rem;
+  color: #e0d8c8cc;
+  margin-bottom: 0.25rem;
+}
+
+.log-entry-outcome {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.log-entry-outcome.success {
+  color: #c9a84c;
+}
+
+.log-entry-outcome.failure {
+  color: #9b4d5c;
+}
+
+.log-entry-snippet {
+  font-size: 0.8rem;
+  color: #e0d8c866;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .narrative-log {
+    border-left: none;
+    border-top: 1px solid #c9a84c22;
+    max-height: 300px;
+  }
+}

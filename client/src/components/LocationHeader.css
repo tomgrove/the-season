@@ -1,0 +1,81 @@
+.location-header {
+  padding: 1.5rem 0 1rem;
+  border-bottom: 1px solid #c9a84c22;
+  margin-bottom: 1.5rem;
+}
+
+.location-current {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.location-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  color: #e0d8c8;
+  letter-spacing: 0.03em;
+}
+
+.location-description {
+  font-size: 0.9rem;
+  color: #e0d8c888;
+  font-style: italic;
+  margin-top: 0.35rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.location-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.location-tab {
+  background: transparent;
+  border: 1px solid #c9a84c33;
+  color: #e0d8c8aa;
+  padding: 0.45rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: 'Lora', Georgia, serif;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.location-tab:hover {
+  border-color: #c9a84c;
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.location-tab.active {
+  border-color: #c9a84c;
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.1);
+  cursor: default;
+}
+
+.location-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.location-cost-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #e0d8c844;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .location-header {
+    padding: 1rem 0;
+  }
+
+  .location-name {
+    font-size: 1.4rem;
+  }
+}
