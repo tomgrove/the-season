@@ -2,6 +2,8 @@ const express = require('express');
 const { Player, Storylet, Branch, Relationship, NPC } = require('../models');
 const { authenticate } = require('../middleware/auth');
 const { filterStorylets } = require('../engine/storyletFilter');
+const { generateStoryletsForPlayer, stateFingerprint } = require('../engine/generateStorylet');
+const { llmClient } = require('../services/llmClient');
 
 const router = express.Router();
 router.use(authenticate);
@@ -19,6 +21,15 @@ function meetsRequirements(player, requirements) {
   if (!requirements || Object.keys(requirements).length === 0) return true;
   const sq = player.storyQualities || {};
   for (const [key, condition] of Object.entries(requirements)) {
+    // Origin check
+    if (key === 'origin') {
+      if (Array.isArray(condition)) {
+        if (!condition.includes(player.origin)) return false;
+      } else {
+        if (player.origin !== condition) return false;
+      }
+      continue;
+    }
     // Story quality boolean checks
     if (condition === true) { if (!sq[key] && !player[key]) return false; continue; }
     if (condition === false) { if (sq[key] || player[key]) return false; continue; }
@@ -36,6 +47,16 @@ router.get('/', async (req, res) => {
     const player = await Player.findByPk(req.playerId);
     if (!player) {
       return res.status(404).json({ error: 'Player not found' });
+    }
+
+    // If LLM is available and we don't have enough cached generated storylets,
+    // generate on-demand (this handles the first visit to a location)
+    if (llmClient.isAvailable()) {
+      try {
+        await generateStoryletsForPlayer(player);
+      } catch (err) {
+        console.warn('On-demand generation failed (non-blocking):', err.message);
+      }
     }
 
     const storylets = await Storylet.findAll({

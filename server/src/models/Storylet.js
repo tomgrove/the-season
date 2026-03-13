@@ -31,6 +31,14 @@ const Storylet = sequelize.define('Storylet', {
     type: DataTypes.INTEGER,
     defaultValue: 0,
   },
+  generated: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false,
+  },
+  generationContext: {
+    type: DataTypes.JSONB,
+    allowNull: true,
+  },
 }, {
   timestamps: true,
   underscored: true,

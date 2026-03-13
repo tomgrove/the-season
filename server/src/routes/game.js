@@ -3,6 +3,7 @@ const { Player, Storylet, Branch, GameLog, Relationship, NPC } = require('../mod
 const { authenticate } = require('../middleware/auth');
 const { performSkillCheck } = require('../engine/skillCheck');
 const { applyEffects } = require('../engine/applyEffects');
+const { triggerEagerGeneration } = require('../engine/generateStorylet');
 const models = require('../models');
 
 const router = express.Router();
@@ -117,6 +118,9 @@ router.post('/play', async (req, res) => {
       narrativeText,
     });
 
+    // Trigger eager generation for player's updated state (fire-and-forget)
+    triggerEagerGeneration(player);
+
     res.json({
       outcome,
       narrativeText,
@@ -154,6 +158,9 @@ router.post('/move', async (req, res) => {
     player.callsRemaining -= 1;
     player.currentLocation = location;
     await player.save();
+
+    // Trigger eager generation at the new location (fire-and-forget)
+    triggerEagerGeneration(player);
 
     res.json({ player: sanitizePlayer(player) });
   } catch (err) {
