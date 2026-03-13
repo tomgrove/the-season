@@ -26,7 +26,7 @@ const Player = sequelize.define('Player', {
     type: DataTypes.STRING,
   },
   origin: {
-    type: DataTypes.ENUM('heiress', 'second_son', 'poor_relation', 'newcomer'),
+    type: DataTypes.ENUM('heiress', 'companion', 'poor_relation', 'newcomer'),
     allowNull: false,
   },
   reputation: {

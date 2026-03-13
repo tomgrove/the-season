@@ -1,5 +1,5 @@
 const express = require('express');
-const { Player, Storylet, Branch, Relationship, NPC } = require('../models');
+const { Player, Storylet, Branch, Relationship, NPC, GameLog } = require('../models');
 const { authenticate } = require('../middleware/auth');
 const { filterStorylets } = require('../engine/storyletFilter');
 const { generateStoryletsForPlayer, stateFingerprint } = require('../engine/generateStorylet');
@@ -70,7 +70,15 @@ router.get('/', async (req, res) => {
       include: [{ model: NPC }],
     });
 
-    const filtered = filterStorylets(storylets, player, relationships);
+    // Find storylets this player has already played (for non-repeatable filtering)
+    const playedLogs = await GameLog.findAll({
+      where: { playerId: player.id },
+      attributes: ['storyletId'],
+      group: ['storyletId'],
+    });
+    const playedStoryletIds = new Set(playedLogs.map(log => log.storyletId));
+
+    const filtered = filterStorylets(storylets, player, relationships, playedStoryletIds);
 
     // Also filter branches by their requirements
     const result = filtered.map(storylet => {

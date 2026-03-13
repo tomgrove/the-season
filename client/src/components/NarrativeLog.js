@@ -8,7 +8,7 @@ function NarrativeLog({ refreshKey }) {
   useEffect(() => {
     gameAPI.getLog()
       .then((data) => {
-        const log = data.log || data.entries || data || [];
+        const log = data.logs || data.log || data.entries || data || [];
         setEntries(Array.isArray(log) ? log : []);
       })
       .catch(() => setEntries([]));
@@ -26,11 +26,16 @@ function NarrativeLog({ refreshKey }) {
         ) : (
           entries.map((entry, i) => {
             const outcome = entry.outcome || '';
-            const snippet = entry.narrativeText || entry.narrative || entry.text || '';
+            const snippet = entry.narrativeText || '';
+            const title = entry.Storylet?.title || entry.storyletTitle || '';
+            const branchTitle = entry.Branch?.title || entry.branchTitle || '';
             return (
-              <div key={entry._id || entry.id || i} className="log-entry">
-                {entry.storyletTitle && (
-                  <div className="log-entry-title">{entry.storyletTitle}</div>
+              <div key={entry.id || i} className="log-entry">
+                {title && (
+                  <div className="log-entry-title">{title}</div>
+                )}
+                {branchTitle && (
+                  <div className="log-entry-branch">{branchTitle}</div>
                 )}
                 {outcome && (
                   <div className={`log-entry-outcome ${outcome}`}>
@@ -38,7 +43,7 @@ function NarrativeLog({ refreshKey }) {
                   </div>
                 )}
                 {snippet && (
-                  <div className="log-entry-snippet">{snippet}</div>
+                  <div className="log-entry-snippet">{snippet.length > 120 ? snippet.slice(0, 120) + '…' : snippet}</div>
                 )}
               </div>
             );

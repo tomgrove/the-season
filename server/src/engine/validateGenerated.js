@@ -193,7 +193,7 @@ function validateGenerated(storyletJson, context) {
       description: storyletJson.description,
       location,
       requirements,
-      isRepeatable: storyletJson.isRepeatable !== false,
+      isRepeatable: typeof storyletJson.isRepeatable === 'boolean' ? storyletJson.isRepeatable : true,
       sortOrder: 100, // generated storylets sort after authored ones
       generated: true,
       branches: validatedBranches,

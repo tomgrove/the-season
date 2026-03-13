@@ -5,6 +5,7 @@ const PLAYER_QUALITIES = [
 
 /**
  * Filter storylets to those the player qualifies for based on requirements.
+ * Also removes non-repeatable storylets the player has already completed.
  *
  * Requirement formats:
  *   { "reputation": { "min": 10 } }           - player quality minimum
@@ -12,7 +13,7 @@ const PLAYER_QUALITIES = [
  *   { "met_lady_ashworth": true }              - player has met NPC (relationship exists)
  *   { "relationship_lady_ashworth_regard": { "min": 30 } } - relationship dimension check
  */
-function filterStorylets(storylets, player, relationships) {
+function filterStorylets(storylets, player, relationships, playedStoryletIds = new Set()) {
   const relationshipMap = {};
   for (const rel of relationships) {
     if (rel.NPC) {
@@ -21,10 +22,23 @@ function filterStorylets(storylets, player, relationships) {
   }
 
   return storylets.filter(storylet => {
+    // Remove non-repeatable storylets the player has already played
+    if (!storylet.isRepeatable && playedStoryletIds.has(storylet.id)) return false;
+
     const reqs = storylet.requirements;
     if (!reqs || Object.keys(reqs).length === 0) return true;
 
     for (const [key, condition] of Object.entries(reqs)) {
+      // Origin check: "origin": "companion" or "origin": ["heiress", "newcomer"]
+      if (key === 'origin') {
+        if (Array.isArray(condition)) {
+          if (!condition.includes(player.origin)) return false;
+        } else {
+          if (player.origin !== condition) return false;
+        }
+        continue;
+      }
+
       // "met_<npc_name>" — check that a relationship exists
       if (key.startsWith('met_')) {
         const npcName = key.slice(4);

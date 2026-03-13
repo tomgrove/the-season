@@ -51,6 +51,13 @@
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 0.85rem;
   color: #e0d8c8cc;
+  margin-bottom: 0.15rem;
+}
+
+.log-entry-branch {
+  font-size: 0.75rem;
+  color: #e0d8c866;
+  font-style: italic;
   margin-bottom: 0.25rem;
 }
 

@@ -10,9 +10,9 @@ const ORIGINS = [
     stats: { Reputation: 5, Fortune: 8, Prudence: 4, Sensibility: 5, Wit: 3 },
   },
   {
-    key: 'second_son',
-    name: 'The Second Son',
-    desc: 'No inheritance, no estate, no prospects — only your charm, your wit, and your determination.',
+    key: 'companion',
+    name: 'The Companion',
+    desc: 'Employed to be agreeable, you accompany a lady of means through the Season. You see everything, know everyone\'s secrets, and are presumed to have no ambitions of your own.',
     stats: { Reputation: 4, Fortune: 2, Prudence: 3, Sensibility: 4, Wit: 7 },
   },
   {

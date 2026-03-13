@@ -5,11 +5,11 @@ const { Player } = require('../models');
 
 const router = express.Router();
 
-const VALID_ORIGINS = ['heiress', 'second_son', 'poor_relation', 'newcomer'];
+const VALID_ORIGINS = ['heiress', 'companion', 'poor_relation', 'newcomer'];
 
 const ORIGIN_QUALITIES = {
   heiress:       { reputation: 40, wit: 20, sensibility: 30, prudence: 20, fortune: 80 },
-  second_son:    { reputation: 30, wit: 35, sensibility: 25, prudence: 25, fortune: 20 },
+  companion:     { reputation: 30, wit: 35, sensibility: 25, prudence: 25, fortune: 20 },
   poor_relation: { reputation: 15, wit: 25, sensibility: 35, prudence: 30, fortune: 5 },
   newcomer:      { reputation: 20, wit: 30, sensibility: 30, prudence: 25, fortune: 40 },
 };

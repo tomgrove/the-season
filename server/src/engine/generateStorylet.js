@@ -29,7 +29,7 @@ Return ONLY valid JSON matching this exact structure (no commentary, no markdown
   "title": "string — evocative, 3-7 words",
   "description": "string — 1-2 sentences setting the scene",
   "requirements": {},
-  "isRepeatable": true,
+  "isRepeatable": "boolean — true or false (see REPEATABILITY below)",
   "branches": [
     {
       "title": "string — the player's choice, 4-10 words",
@@ -70,6 +70,11 @@ REQUIREMENTS FORMAT:
   Quality gate: { "reputation": { "min": 10 } }
   Story flag gate: { "awkward_introduction": true }
   Combine as needed. Only reference qualities that exist and story flags the player has.
+
+REPEATABILITY:
+- Set isRepeatable to true for storylets that represent recurring social situations — ambient encounters, ongoing rivalries, standing invitations, daily routines, or events that could plausibly happen more than once.
+- Set isRepeatable to false for storylets that represent singular dramatic moments — a secret revealed, a first meeting, a decisive confrontation, a one-off event, or anything whose narrative impact would be cheapened by repetition.
+- When in doubt, consider: would a reader find it strange to encounter this scene twice? If so, make it non-repeatable.
 
 RULES:
 - Generate exactly 2 or 3 branches
@@ -295,6 +300,8 @@ async function _doGenerate(player) {
   for (let i = 0; i < needed; i++) {
     try {
       const userPrompt = buildUserPrompt(context);
+      console.log(`🎭 Generating storylet for player ${player.id} at ${context.location.name} (${context.location.id})`);
+      console.log(`📝 User prompt:\n${userPrompt}\n`);
       const raw = await llmClient.complete(SYSTEM_PROMPT, userPrompt);
       const { valid, storylet, errors } = validateGenerated(raw, context);
 
@@ -306,6 +313,10 @@ async function _doGenerate(player) {
       if (errors.length > 0) {
         console.warn('Generated storylet had warnings (clamped):', errors);
       }
+
+      console.log(`✅ Generated: "${storylet.title}" (repeatable: ${storylet.isRepeatable})`);
+      console.log(`   Branches: ${storylet.branches.map(b => b.title).join(' | ')}`);
+      console.log(`   ${JSON.stringify(storylet, null, 2)}\n`);
 
       // Persist to DB
       const { branches, ...storyletData } = storylet;

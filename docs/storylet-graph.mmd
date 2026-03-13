@@ -1,0 +1,74 @@
+graph TD
+    classDef storylet fill:#1a1a2e,stroke:#c9a84c,stroke-width:2px,color:#e0d8c8
+    classDef branch fill:#16213e,stroke:#9b4d5c,stroke-width:1px,color:#e0d8c8,font-size:10px
+    classDef quality fill:#2a1a1a,stroke:#c9a84c,stroke-width:1px,color:#c9a84c,font-style:italic,font-size:9px
+
+    START((🎭 New Player)):::storylet
+
+    SQ_AI[/🔑 awkward_introduction/]:::quality
+    SQ_MT[/🔑 moonlight_terrace/]:::quality
+    SQ_SI[/🔑 supper_interval/]:::quality
+    SQ_DF[/🔑 danced_with_fitzwilliam/]:::quality
+
+    S1[📜 An Awkward Introduction\nReq: reputation ≥ 5\nGuard: awkward_introduction = false]:::storylet
+    B1A[Curtsy and wait\n☽1 · Prudence 30]:::branch
+    B1B[Witty observation\n☽1 · Wit 40]:::branch
+    B1C[Feign a swoon\n☽1 · Sensibility 25]:::branch
+
+    START --> S1
+    S1 --> B1A
+    S1 --> B1B
+    S1 --> B1C
+    B1A -->|sets awkward_introduction| SQ_AI
+    B1B -->|sets awkward_introduction| SQ_AI
+    B1C -->|sets awkward_introduction| SQ_AI
+
+    S2[📜 The Dance Card\nReq: reputation ≥ 10\nRepeatable ∞]:::storylet
+    B2A[Accept next gentleman\n☽1 · Prudence 20]:::branch
+    B2B[Seek out Mr Fitzwilliam\n☽2 · Wit 45\nOne-time]:::branch
+
+    SQ_AI --> S2
+    S2 --> B2A
+    S2 --> B2B
+    B2A -->|+3 Rep, +1 Accomplishment| S2
+    B2B -->|Mr Fitzwilliam ↑↑ 💕| SQ_DF
+
+    S3[📜 Mrs Norris Approaches\nRepeatable ∞]:::storylet
+    B3A[Engage in gossip\n☽1 · Sensibility 25]:::branch
+    B3B[Deflect with politeness\n☽1 · Prudence 35]:::branch
+
+    SQ_AI --> S3
+    S3 --> B3A
+    S3 --> B3B
+    B3A -->|+3 Influence, Mrs Norris ↑↑| S3
+    B3B -->|+2 Mystery| S3
+
+    S4[📜 A Question of Fortune\nReq: fortune ≥ 20\nRepeatable ∞]:::storylet
+    B4A[Charity donation\n☽1 £15 · Automatic]:::branch
+    B4B[Wager on cards\n☽1 £10 · Wit 35]:::branch
+
+    SQ_AI --> S4
+    S4 --> B4A
+    S4 --> B4B
+    B4A -->|+5 Rep, Lady Ashworth ↑, Rev Price ↑| S4
+    B4B -->|Win £25, Capt Blackwood ↑| S4
+
+    S5[📜 Moonlight on the Terrace\nReq: reputation ≥ 15\nOne-time]:::storylet
+    B5A[Step outside alone\n☽1 · Automatic]:::branch
+    B5B[Hope for someone interesting\n☽2 · Mystery 20]:::branch
+
+    SQ_AI --> S5
+    S5 --> B5A
+    S5 --> B5B
+    B5A -->|+2 Sensibility| SQ_MT
+    B5B -->|Capt Blackwood ↑↑ 💕| SQ_MT
+
+    S6[📜 The Supper Interval\nReq: reputation ≥ 8\nOne-time]:::storylet
+    B6A[Sit with Miss Lydia Marsh\n☽1 · Wit 20]:::branch
+    B6B[Sit near Colonel Hartley\n☽1 · Sensibility 25]:::branch
+
+    SQ_AI --> S6
+    S6 --> B6A
+    S6 --> B6B
+    B6A -->|Lydia ↑↑, +1 Wit| SQ_SI
+    B6B -->|Col Hartley ↑↑ 💕| SQ_SI

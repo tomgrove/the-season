@@ -32,12 +32,12 @@ function GameScreen() {
 
       <div className="game-main">
         <LocationHeader player={user} onMove={handleMove} />
+        <NarrativePanel outcome={lastOutcome} />
         <StoryletList
           player={user}
           onOutcome={handleOutcome}
           refreshKey={refreshKey}
         />
-        <NarrativePanel outcome={lastOutcome} />
       </div>
 
       <NarrativeLog refreshKey={refreshKey} />
