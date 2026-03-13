@@ -1,6 +1,8 @@
 const { llmClient } = require('../services/llmClient');
 const { validateGenerated } = require('./validateGenerated');
 const { Storylet, Branch, NPC, Relationship, GameLog } = require('../models');
+const sequelize = require('../database');
+const { Op } = require('sequelize');
 const crypto = require('crypto');
 
 const LOCATIONS = {
@@ -233,6 +235,12 @@ function stateFingerprint(player) {
   return crypto.createHash('md5').update(JSON.stringify(data)).digest('hex');
 }
 
+// ── Concurrency lock ─────────────────────────────────────────────────────────
+
+// Promise-based lock: if generation is already in progress for a player+location,
+// subsequent callers await the same promise instead of skipping or duplicating.
+const generationInProgress = new Map();
+
 // ── Main generation function ─────────────────────────────────────────────────
 
 /**
@@ -242,16 +250,40 @@ function stateFingerprint(player) {
 async function generateStoryletsForPlayer(player) {
   if (!llmClient.isAvailable()) return 0;
 
+  const lockKey = `${player.id}:${player.currentLocation}`;
+
+  // If generation is already in progress, wait for it
+  if (generationInProgress.has(lockKey)) {
+    return generationInProgress.get(lockKey);
+  }
+
+  const promise = _doGenerate(player).finally(() => {
+    generationInProgress.delete(lockKey);
+  });
+  generationInProgress.set(lockKey, promise);
+
+  return promise;
+}
+
+async function _doGenerate(player) {
+  if (!llmClient.isAvailable()) return 0;
+
   const fingerprint = stateFingerprint(player);
 
   // Count existing valid generated storylets for this player+location+state
-  const existingCount = await Storylet.count({
+  // Use JSON field extraction compatible with SQLite
+  const allGenerated = await Storylet.findAll({
     where: {
       location: player.currentLocation,
       generated: true,
-      generationContext: { playerId: player.id, stateHash: fingerprint },
     },
+    attributes: ['id', 'generationContext'],
   });
+
+  const existingCount = allGenerated.filter(s => {
+    const ctx = s.generationContext;
+    return ctx && ctx.playerId === player.id && ctx.stateHash === fingerprint;
+  }).length;
 
   const needed = MAX_GENERATED - existingCount;
   if (needed <= 0) return 0;
